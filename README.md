@@ -26,23 +26,22 @@ spctl --assess --type execute /Applications/MacTool.app
 ## Open & run (debug)
 
 ```bash
-open MacTool.xcodeproj
+./run.sh
 ```
 
-Or:
+The script builds MacTool in Debug, quits the running instance after a successful build, and opens the new app. To run in the Xcode debugger, open `MacTool.xcodeproj`.
 
-```bash
-xcodebuild -scheme MacTool -configuration Debug -destination 'platform=macOS' build
-```
+Click the pointer icon in the menu bar to open MacTool. The panel shows a countdown ring that resets each time Cursor Movement runs.
 
-Menu-bar only (`LSUIElement`) — tray uses SF Symbol `cursorarrow.click.2` with a countdown progress ring that fills over the selected Cursor Movement interval (e.g. 30 sec → full ring, then resets on nudge).
+## Menu bar panel
 
-## Tray menu
+Use **Interval** to turn Cursor Movement off or choose how often it runs. The panel shows its current status and links to Permissions when Accessibility needs attention. Open **Settings…** for the main window or use **Quit MacTool** to exit.
 
-1. **Cursor Movement** — Off | Every 30 sec | 1 min | 2 min | 5 min | 10 min (persisted)
-2. **Settings…** — sidebar: **Cursor Movement** | **Permissions**
-3. **Open at Login**
-4. **Quit MacTool**
+## Settings window
+
+- **General** controls whether MacTool opens at login.
+- **Cursor Movement** shows the interval and current status.
+- **Permissions** shows Accessibility access and opens the corresponding System Settings panes.
 
 ## Permissions (TCC)
 

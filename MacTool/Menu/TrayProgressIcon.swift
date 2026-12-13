@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Menu-bar label: SF Symbol with a countdown ring matching the Cursor Movement interval.
+/// Cursor symbol with a countdown ring for the menu bar panel.
 struct TrayProgressIcon: View {
     @ObservedObject var cursorMovement: CursorMovementService
 

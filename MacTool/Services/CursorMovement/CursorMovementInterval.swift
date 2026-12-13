@@ -14,11 +14,11 @@ enum CursorMovementInterval: String, CaseIterable, Identifiable, Codable {
     var title: String {
         switch self {
         case .off: return "Off"
-        case .every30Seconds: return "Every 30 sec"
-        case .every1Minute: return "1 min"
-        case .every2Minutes: return "2 min"
-        case .every5Minutes: return "5 min"
-        case .every10Minutes: return "10 min"
+        case .every30Seconds: return "Every 30 seconds"
+        case .every1Minute: return "Every 1 minute"
+        case .every2Minutes: return "Every 2 minutes"
+        case .every5Minutes: return "Every 5 minutes"
+        case .every10Minutes: return "Every 10 minutes"
         }
     }
 

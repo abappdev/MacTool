@@ -5,17 +5,15 @@ struct MacToolApp: App {
     @StateObject private var environment = AppEnvironment()
 
     var body: some Scene {
-        MenuBarExtra {
+        MenuBarExtra("MacTool", systemImage: "cursorarrow") {
             TrayMenuView(environment: environment)
-        } label: {
-            TrayProgressIcon(cursorMovement: environment.cursorMovement)
         }
-        .menuBarExtraStyle(.menu)
+        .menuBarExtraStyle(.window)
 
         Window("MacTool Settings", id: "settings") {
             SettingsRootView(environment: environment)
         }
-        .windowResizability(.contentSize)
-        .defaultSize(width: 720, height: 480)
+        .windowResizability(.contentMinSize)
+        .defaultSize(width: 720, height: 460)
     }
 }

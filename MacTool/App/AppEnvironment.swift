@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 /// Composition root — wires concrete services for production.
 @MainActor
@@ -7,6 +7,38 @@ final class AppEnvironment: ObservableObject {
     let cursorMovement: CursorMovementService
     let permissions: PermissionsChecking
     let loginItem: LoginItemManaging
+
+    @Published var settingsTab: SettingsTab? = .general
+    @Published private(set) var accessibilityGranted: Bool
+    @Published private(set) var openAtLogin: Bool
+
+    var cursorIntervalSelection: Binding<CursorMovementInterval> {
+        Binding(
+            get: { self.cursorMovement.interval },
+            set: { interval in
+                guard interval != self.cursorMovement.interval else { return }
+                self.cursorMovement.setInterval(interval)
+                if interval.isActive {
+                    self.requestAccessibility()
+                }
+            }
+        )
+    }
+
+    var cursorMovementStatus: String {
+        guard cursorMovement.interval.isActive else { return "Off" }
+        return accessibilityGranted ? "On" : "Accessibility permission required"
+    }
+
+    func refreshSystemStatus() {
+        accessibilityGranted = permissions.currentStatus().accessibilityTrusted
+        openAtLogin = loginItem.isEnabled
+    }
+
+    func requestAccessibility() {
+        permissions.requestAccessibilityPromptIfNeeded()
+        refreshSystemStatus()
+    }
 
     init(
         settings: SettingsStoring = UserDefaultsSettingsStore(),
@@ -18,6 +50,8 @@ final class AppEnvironment: ObservableObject {
         let login = LoginItemService(settings: settings)
         login.syncFromSystem()
         self.loginItem = login
+        self.openAtLogin = login.isEnabled
+        self.accessibilityGranted = permissions.currentStatus().accessibilityTrusted
         self.cursorMovement = CursorMovementService(settings: settings, nudger: nudger)
     }
 }

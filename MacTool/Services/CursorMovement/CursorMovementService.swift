@@ -47,7 +47,7 @@ final class CursorMovementService: ObservableObject {
     }
 
     /// Pure countdown math for tests and the tray ring.
-    static func cycleProgress(startedAt: Date, duration: TimeInterval, now: Date) -> Double? {
+    nonisolated static func cycleProgress(startedAt: Date, duration: TimeInterval, now: Date) -> Double? {
         guard duration > 0 else { return nil }
         let elapsed = now.timeIntervalSince(startedAt)
         return min(1, max(0, elapsed / duration))

@@ -41,7 +41,7 @@ cd /path/to/MacTool
 ./scripts/release.sh --skip-notarize # DMG signed only
 ```
 
-Defaults: `MACTOOL_VERSION=1.0.1`, `MACTOOL_BUILD=1`.
+Current marketing version in `project.yml` is **1.0.2** (tag `v1.0.2`). If `MACTOOL_VERSION` is unset, `scripts/release.sh` still falls back to `1.0.1`, and `MACTOOL_BUILD` falls back to `1`. Set both explicitly for the next release.
 
 Pipeline:
 
@@ -66,8 +66,8 @@ Pipeline:
 | `APPLE_TEAM_ID` | yes | Apple Team ID (bashrc, shared) |
 | `APPLE_SIGN_IDENTITY` | yes | Developer ID Application string (bashrc, shared) |
 | Notary profile | hardcoded | `MacTool` in `release.sh` |
-| `MACTOOL_VERSION` | no | default `1.0.1` |
-| `MACTOOL_BUILD` | no | default `1` |
+| `MACTOOL_VERSION` | no | Script fallback `1.0.1`. Current `project.yml` / tag is `1.0.2` — set this for the next release. |
+| `MACTOOL_BUILD` | no | Script fallback `1` |
 
 ## Install from Releases
 

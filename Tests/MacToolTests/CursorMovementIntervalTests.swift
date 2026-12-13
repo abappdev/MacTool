@@ -14,7 +14,7 @@ final class CursorMovementIntervalTests: XCTestCase {
         XCTAssertEqual(CursorMovementInterval.every5Minutes.timeInterval, 300)
         XCTAssertEqual(CursorMovementInterval.every10Minutes.timeInterval, 600)
 
-        XCTAssertEqual(CursorMovementInterval.every30Seconds.title, "Every 30 sec")
+        XCTAssertEqual(CursorMovementInterval.every30Seconds.title, "Every 30 seconds")
         XCTAssertEqual(CursorMovementInterval.off.title, "Off")
     }
 
