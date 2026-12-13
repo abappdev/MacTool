@@ -15,27 +15,30 @@ if [[ -z "${DEVELOPER_DIR:-}" && "$(xcode-select -p 2>/dev/null || true)" != */C
     fi
 fi
 
-# Reuse the release signing identity when configured, or find one for MacTool's team.
-signing_identity="${APPLE_SIGN_IDENTITY:-}"
-if [[ "$signing_identity" != "-" ]]; then
-    available_identities="$(security find-identity -v -p codesigning)"
-fi
-if [[ -z "$signing_identity" ]]; then
-    signing_identity="$(awk -F '"' -v team="$team_id" '
-        $2 ~ /^Developer ID Application: / && index($2, "(" team ")") { print $2; exit }
-    ' <<< "$available_identities")"
-fi
-
-if [[ -z "$signing_identity" ]]; then
-    echo "No Developer ID signing identity found for MacTool." >&2
-    echo "Set APPLE_SIGN_IDENTITY to a valid identity, or use APPLE_SIGN_IDENTITY=- for ad-hoc testing." >&2
-    exit 1
-fi
-if [[ "$signing_identity" == "-" ]]; then
+# Resolve the release certificate name to a valid fingerprint. Renewed certificates
+# can share a name with older certificates that no longer have a private key.
+requested_identity="${APPLE_SIGN_IDENTITY:-}"
+if [[ "$requested_identity" == "-" ]]; then
+    signing_identity="-"
     echo "Using ad-hoc signing. macOS may ask for Accessibility access again." >&2
-elif ! grep -Fq -- "$signing_identity" <<< "$available_identities"; then
-    echo "APPLE_SIGN_IDENTITY is not available in the keychain. Run: security find-identity -v -p codesigning" >&2
-    exit 1
+else
+    signing_identity="$(security find-identity -v -p codesigning | awk -F '"' \
+        -v team="$team_id" -v requested="$requested_identity" '
+        NF > 1 {
+            split($1, fields, " ")
+            fingerprint = fields[2]
+            if (requested != "")
+                matches = ($2 == requested || fingerprint == toupper(requested))
+            else
+                matches = ($2 ~ /^Developer ID Application: / && index($2, "(" team ")"))
+            if (matches && !found) { print fingerprint; found = 1 }
+        }
+    ')"
+    if [[ -z "$signing_identity" ]]; then
+        echo "No matching signing identity with a private key found for MacTool." >&2
+        echo "Run security find-identity -v -p codesigning, or use APPLE_SIGN_IDENTITY=- for ad-hoc testing." >&2
+        exit 1
+    fi
 fi
 
 if [[ ! -d "$install_dir" || ! -w "$install_dir" ]]; then
