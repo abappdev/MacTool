@@ -49,7 +49,7 @@ The panel opens from the pointer-and-click icon in the menu bar.
 - **General** controls whether MacTool opens at login.
 - **Mouse** contains optional click sounds and a sound preview, followed by the cursor simulation interval and status.
 - **Keyboard** plays optional Red, Blue, or Brown switch sounds. Preview the selected sound and use Semi-silent for a softer click.
-- **Not.ch** adds a simulated notch to one, all, or selected displays. Choose a style and preview or enable Cut, Copy, and Paste effects. Metal effects require macOS 14 or later.
+- **Not.ch** adds a simulated notch to one, all, or selected displays. Choose a style and preview Cut, Copy, Paste, Shift, and Caps Lock effects. Shift animates while held, and Caps Lock animates while on. Metal effects require macOS 14 or later. See the [Not.ch shader design guidelines](docs/notch-shader-design.md).
 - **Permissions** shows Accessibility access and opens the corresponding System Settings panes.
 
 ## Permissions (TCC)

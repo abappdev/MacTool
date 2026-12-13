@@ -52,6 +52,18 @@ struct NotchSettingsView: View {
                     }
                 }
                 .padding(.top, 10)
+
+                HStack {
+                    ForEach(NotchModifier.allCases) { modifier in
+                        Button {
+                            demo.preview(modifier)
+                        } label: {
+                            Label(modifier.title, systemImage: modifier.symbol)
+                        }
+                        .help("Preview the \(modifier.title) animation")
+                    }
+                }
+                .padding(.top, 6)
             }
             .padding(.vertical, 6)
         }
@@ -111,6 +123,17 @@ struct NotchSettingsView: View {
                 }
             }
 
+            ForEach(NotchModifier.allCases) { modifier in
+                Toggle(isOn: selection(for: modifier)) {
+                    LabeledContent {
+                        Text(modifier == .shift ? "While held" : "While on")
+                            .foregroundStyle(.secondary)
+                    } label: {
+                        Label(modifier.title, systemImage: modifier.symbol)
+                    }
+                }
+            }
+
             if !environment.accessibilityGranted, !notch.preferences.shortcuts.isEmpty {
                 Button("Manage Accessibility Permission…") {
                     environment.settingsTab = .permissions
@@ -119,7 +142,7 @@ struct NotchSettingsView: View {
         } header: {
             Text("Keyboard Shortcut Animations")
         } footer: {
-            Text("Animations respond to key presses. Allow Accessibility to show them while you use other apps.")
+            Text("Allow Accessibility for Cut, Copy, and Paste animations while using other apps.")
         }
     }
 
@@ -147,6 +170,18 @@ struct NotchSettingsView: View {
                 notch.preferences.shortcuts.insert(shortcut)
             } else {
                 notch.preferences.shortcuts.remove(shortcut)
+            }
+        }
+    }
+
+    private func selection(for modifier: NotchModifier) -> Binding<Bool> {
+        Binding {
+            notch.preferences.modifiers.contains(modifier)
+        } set: { isSelected in
+            if isSelected {
+                notch.preferences.modifiers.insert(modifier)
+            } else {
+                notch.preferences.modifiers.remove(modifier)
             }
         }
     }
