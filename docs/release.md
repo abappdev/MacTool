@@ -46,7 +46,7 @@ Current marketing version in `project.yml` is **1.0.2** (tag `v1.0.2`). If `MACT
 Pipeline:
 
 1. Archive Release with Developer ID + Hardened Runtime  
-2. Build a **drop-to-Applications** DMG (`create-dmg` + background art)  
+2. Build a **drop-to-Applications** DMG (`create-dmg` uses the checked-in [660 × 400 background](../scripts/dmg-background.png))
 3. Sign the DMG  
 4. Notarize + staple the DMG (unless `--skip-notarize`)  
 5. Tag + GitHub Release uploading `MacTool-<version>.dmg`

@@ -73,6 +73,8 @@ require_cmd git
 require_cmd create-dmg
 require_cmd hdiutil
 
+[[ -r "$BACKGROUND_PNG" ]] || die "missing DMG background: $BACKGROUND_PNG"
+
 if [[ "$SKIP_GITHUB" -eq 0 ]]; then
   require_cmd gh
 fi
@@ -158,15 +160,6 @@ codesign --force --deep --options runtime --timestamp \
   --entitlements MacTool/Resources/MacTool.entitlements \
   "$EXPORT_DIR/$APP_NAME"
 codesign --verify --deep --strict --verbose=2 "$EXPORT_DIR/$APP_NAME"
-
-if [[ ! -f "$BACKGROUND_PNG" ]]; then
-  log "Generate DMG background"
-  if [[ -x "$ROOT/.tools-venv/bin/python" ]]; then
-    "$ROOT/.tools-venv/bin/python" "$ROOT/scripts/generate_dmg_background.py"
-  else
-    python3 "$ROOT/scripts/generate_dmg_background.py"
-  fi
-fi
 
 log "Stage DMG contents (app only; create-dmg adds Applications drop-link)"
 ditto "$EXPORT_DIR/$APP_NAME" "$DMG_STAGE/$APP_NAME"
