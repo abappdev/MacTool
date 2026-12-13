@@ -33,11 +33,16 @@ The script quits any running MacTool instance, builds and signs a Debug copy, th
 
 For an ad-hoc test in a separate folder, run `APPLE_SIGN_IDENTITY=- MACTOOL_INSTALL_DIR=/path/to/folder ./run.sh`. The folder must already exist. macOS may require you to grant Accessibility again with ad-hoc signing.
 
-Click the pointer icon in the menu bar to open MacTool. The panel shows a countdown ring that resets each time Cursor Movement runs.
+Click the MacTool icon in the menu bar to open MacTool. The panel shows a countdown ring that resets each time Cursor Movement runs.
 
 ## Menu bar panel
 
-Use **Interval** to turn Cursor Movement off or choose how often it runs. The panel shows its current status and links to Permissions when Accessibility needs attention. Open **Settings…** for the main window or use **Quit MacTool** to exit.
+The panel opens from the pointer-and-click icon in the menu bar.
+
+- **MacTool** has a Settings shortcut and a Quit button.
+- **Keyboard** toggles click sounds and selects or previews Red, Blue, and Brown switches.
+- **Mouse** toggles click sounds and sets the cursor movement interval.
+- **Not.ch** shows or hides the notch on the displays selected in Settings.
 
 ## Settings window
 

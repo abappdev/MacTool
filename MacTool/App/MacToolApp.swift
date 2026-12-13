@@ -6,7 +6,7 @@ struct MacToolApp: App {
     @NSApplicationDelegateAdaptor(MacToolAppDelegate.self) private var appDelegate
 
     var body: some Scene {
-        MenuBarExtra("MacTool", systemImage: "cursorarrow") {
+        MenuBarExtra("MacTool", image: "MenuBarMark") {
             TrayMenuView(environment: appDelegate.environment)
         }
         .menuBarExtraStyle(.window)
