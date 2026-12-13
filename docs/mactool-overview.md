@@ -1,7 +1,7 @@
 # MacTool overview
 
 **Path:** `/Users/ab/Documents/DevStudio/MacTool`  
-**Repo:** https://github.com/abappdev/MacTool · **Release:** v1.0.2  
+**Repo:** https://github.com/abappdev/MacTool · **Release:** v1.1.0
 **Kind:** macOS menu-bar (`LSUIElement`) utility — **Cursor Movement**.
 
 ## What it does
@@ -35,7 +35,7 @@ Run the **MacTool** scheme. No Dock icon — use the menu-bar icon.
 
 1. Bundle ID is `in.abappdev.MacTool` (test target: `in.abappdev.MacToolTests`).
 2. Menu bar uses system SF Symbol `cursorarrow.click.2` (no custom tray artwork). Finder/About App Icon is the teal cursor mark in `AppIcon.appiconset`.
-3. Remote is `origin` → https://github.com/abappdev/MacTool. Releases are Developer ID DMGs on GitHub Releases (current: v1.0.2). Marketing version lives in `project.yml` (`MARKETING_VERSION`).
+3. Remote is `origin` → https://github.com/abappdev/MacTool. Releases are Developer ID DMGs on GitHub Releases (current: v1.1.0). Marketing version lives in `project.yml` (`MARKETING_VERSION`).
 
 ## Docs in repo
 
