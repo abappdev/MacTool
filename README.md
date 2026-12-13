@@ -29,7 +29,9 @@ spctl --assess --type execute /Applications/MacTool.app
 ./run.sh
 ```
 
-The script builds MacTool in Debug, quits the running instance after a successful build, and opens the new app. To run in the Xcode debugger, open `MacTool.xcodeproj`.
+The script quits any running MacTool instance, builds and signs a Debug copy, then replaces and launches `/Applications/MacTool.app`. It shares the release script’s `APPLE_TEAM_ID` and `APPLE_SIGN_IDENTITY` settings. If no identity is set, it looks for a Developer ID Application identity for that team in your keychain. Use the same Developer ID across builds so macOS can recognize MacTool when checking permissions.
+
+For an ad-hoc test in a separate folder, run `APPLE_SIGN_IDENTITY=- MACTOOL_INSTALL_DIR=/path/to/folder ./run.sh`. The folder must already exist. macOS may require you to grant Accessibility again with ad-hoc signing.
 
 Click the pointer icon in the menu bar to open MacTool. The panel shows a countdown ring that resets each time Cursor Movement runs.
 
@@ -40,15 +42,16 @@ Use **Interval** to turn Cursor Movement off or choose how often it runs. The pa
 ## Settings window
 
 - **General** controls whether MacTool opens at login.
-- **Cursor Movement** shows the interval and current status.
+- **Mouse** contains optional click sounds and a sound preview, followed by the cursor simulation interval and status.
+- **Not.ch** adds a simulated notch to one, all, or selected displays. Choose a style and preview or enable Cut, Copy, and Paste effects. Metal effects require macOS 14 or later.
 - **Permissions** shows Accessibility access and opens the corresponding System Settings panes.
 
 ## Permissions (TCC)
 
 | Permission | Required? | Why |
 |---|---|---|
-| **Accessibility** | Yes | Required to post synthetic `CGEvent` mouse events |
-| **Input Monitoring** | Optional | MacTool does not monitor input |
+| **Accessibility** | For Cursor Movement and system-wide Not.ch animations | Enables synthetic cursor moves and shortcut detection across apps |
+| **Input Monitoring** | Optional | Not.ch detects only the configured shortcuts for its effects and does not access clipboard contents |
 | **Login Items** | Optional | Open at Login via `SMAppService` |
 
 ## Release (Developer ID DMG)

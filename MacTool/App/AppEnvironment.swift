@@ -7,6 +7,8 @@ final class AppEnvironment: ObservableObject {
     let cursorMovement: CursorMovementService
     let permissions: PermissionsChecking
     let loginItem: LoginItemManaging
+    let notch: NotchController
+    let mouseSounds: MouseSoundService
 
     @Published var settingsTab: SettingsTab? = .general
     @Published private(set) var accessibilityGranted: Bool
@@ -33,6 +35,7 @@ final class AppEnvironment: ObservableObject {
     func refreshSystemStatus() {
         accessibilityGranted = permissions.currentStatus().accessibilityTrusted
         openAtLogin = loginItem.isEnabled
+        notch.refreshPermission(isTrusted: accessibilityGranted)
     }
 
     func requestAccessibility() {
@@ -53,5 +56,8 @@ final class AppEnvironment: ObservableObject {
         self.openAtLogin = login.isEnabled
         self.accessibilityGranted = permissions.currentStatus().accessibilityTrusted
         self.cursorMovement = CursorMovementService(settings: settings, nudger: nudger)
+        self.notch = NotchController()
+        self.mouseSounds = MouseSoundService(settings: settings)
+        notch.refreshPermission(isTrusted: accessibilityGranted)
     }
 }

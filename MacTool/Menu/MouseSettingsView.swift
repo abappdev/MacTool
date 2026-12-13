@@ -1,16 +1,33 @@
 import SwiftUI
 
-struct CursorMovementSettingsView: View {
+struct MouseSettingsView: View {
     @ObservedObject var environment: AppEnvironment
+    @ObservedObject private var mouseSounds: MouseSoundService
     @ObservedObject private var cursorMovement: CursorMovementService
 
     init(environment: AppEnvironment) {
         self.environment = environment
+        self._mouseSounds = ObservedObject(wrappedValue: environment.mouseSounds)
         self._cursorMovement = ObservedObject(wrappedValue: environment.cursorMovement)
     }
 
     var body: some View {
         Form {
+            Section {
+                Toggle("Play Mouse Click Sounds", isOn: Binding(
+                    get: { mouseSounds.isEnabled },
+                    set: mouseSounds.setEnabled
+                ))
+
+                Button {
+                    mouseSounds.playClick()
+                } label: {
+                    Label("Preview Click Sound", systemImage: "speaker.wave.2")
+                }
+            } header: {
+                Text("Sounds")
+            }
+
             Section {
                 Picker("Move cursor", selection: environment.cursorIntervalSelection) {
                     ForEach(CursorMovementInterval.allCases) { option in
@@ -21,7 +38,7 @@ struct CursorMovementSettingsView: View {
 
                 LabeledContent("Status", value: environment.cursorMovementStatus)
             } header: {
-                Text("Automatic movement")
+                Text("Cursor Simulation")
             } footer: {
                 Text("MacTool moves the pointer by one pixel and restores its position at each interval.")
             }
@@ -37,6 +54,6 @@ struct CursorMovementSettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .navigationTitle("Cursor Movement")
+        .navigationTitle("Mouse")
     }
 }

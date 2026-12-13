@@ -1,9 +1,9 @@
-import AppKit
 import SwiftUI
 
 enum SettingsTab: String, CaseIterable, Identifiable {
     case general
-    case cursorMovement
+    case mouse
+    case notch
     case permissions
 
     var id: Self { self }
@@ -11,7 +11,8 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .general: return "General"
-        case .cursorMovement: return "Cursor Movement"
+        case .mouse: return "Mouse"
+        case .notch: return "Not.ch"
         case .permissions: return "Permissions"
         }
     }
@@ -19,7 +20,8 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     var systemImage: String {
         switch self {
         case .general: return "gearshape"
-        case .cursorMovement: return "cursorarrow.motionlines"
+        case .mouse: return "computermouse"
+        case .notch: return "display"
         case .permissions: return "lock.shield"
         }
     }
@@ -41,8 +43,10 @@ struct SettingsRootView: View {
             switch environment.settingsTab ?? .general {
             case .general:
                 generalSettings
-            case .cursorMovement:
-                CursorMovementSettingsView(environment: environment)
+            case .mouse:
+                MouseSettingsView(environment: environment)
+            case .notch:
+                NotchSettingsView(environment: environment, notch: environment.notch)
             case .permissions:
                 PermissionsSettingsView(environment: environment)
             }
@@ -50,9 +54,6 @@ struct SettingsRootView: View {
         .navigationSplitViewStyle(.balanced)
         .frame(minWidth: 610, minHeight: 370)
         .onAppear(perform: environment.refreshSystemStatus)
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            environment.refreshSystemStatus()
-        }
     }
 
     private var generalSettings: some View {

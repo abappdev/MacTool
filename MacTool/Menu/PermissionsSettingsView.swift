@@ -16,7 +16,7 @@ struct PermissionsSettingsView: View {
             } header: {
                 Text("Accessibility")
             } footer: {
-                Text("Allow MacTool in System Settings → Privacy & Security → Accessibility so it can move the pointer.")
+                Text("Allow MacTool in System Settings → Privacy & Security → Accessibility to enable Cursor Movement and system-wide Not.ch shortcut animations.")
             }
 
             Section {
@@ -24,7 +24,7 @@ struct PermissionsSettingsView: View {
             } header: {
                 Text("Input Monitoring")
             } footer: {
-                Text("MacTool does not require Input Monitoring or read your keyboard or mouse input.")
+                Text("Not.ch uses Accessibility for shortcut animations. Input Monitoring is optional.")
             }
         }
         .formStyle(.grouped)

@@ -14,7 +14,7 @@
 		426F07C343E207F3AC7FD052 /* PermissionsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B5CCFC5CA3A1926F3DA91E /* PermissionsService.swift */; };
 		57E61B170293EBC6C4CC0E4E /* CursorMovementIntervalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48EA755A1531C34E330B57D6 /* CursorMovementIntervalTests.swift */; };
 		911984AFBB34F8D97D9A8E00 /* CursorMovementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 595EF7966569C8FF1CB6D807 /* CursorMovementService.swift */; };
-		9C50F793A1E67485397E23AF /* CursorMovementSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 956025755D3D5E9463833B4F /* CursorMovementSettingsView.swift */; };
+		9C50F793A1E67485397E23AF /* MouseSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 956025755D3D5E9463833B4F /* MouseSettingsView.swift */; };
 		BC1CB7052EC84A12D19F20F9 /* CursorMovementInterval.swift in Sources */ = {isa = PBXBuildFile; fileRef = F597BC3D1286E6356898EF31 /* CursorMovementInterval.swift */; };
 		C179BD1000DB000B8B3AA56C /* PermissionsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BC3F39923F9A2075D48EA6D /* PermissionsSettingsView.swift */; };
 		D00A9FE9F63A901A5F12547C /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46733D469374E292DF0DD413 /* AppEnvironment.swift */; };
@@ -22,6 +22,11 @@
 		E54CC86933F86191A3F1D049 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFEC92019BC9FE004861706C /* SettingsStore.swift */; };
 		F150958CE1CB703F34B14E1A /* MouseNudgePerforming.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6FE7EC6A6AB816404718DA /* MouseNudgePerforming.swift */; };
 		F4390FC5E7BE33AC9C01E701 /* LoginItemService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79D809AD10372F9A6A34F7BB /* LoginItemService.swift */; };
+		5672879B9F27F5C8DAAA9F8F /* NotchController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECAC76FA2CCA291E3FE0C4D /* NotchController.swift */; };
+		34AE88297D0107061FE500DC /* NotchEffects.metal in Sources */ = {isa = PBXBuildFile; fileRef = 6E9812C957B00A86C7665873 /* NotchEffects.metal */; };
+		40B8233D6B7CD75D8ED23A86 /* NotchGraphic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 699BDEB41A2DB7EF6E2E7E5A /* NotchGraphic.swift */; };
+		11011AE802B4009FC21EEC2F /* NotchSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98AC45F1AE54CC24EA203C50 /* NotchSettingsView.swift */; };
+		C012892FC55F49679289EDF2 /* MouseSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C012892FC55F49679289EDF1 /* MouseSoundService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -44,7 +49,7 @@
 		595EF7966569C8FF1CB6D807 /* CursorMovementService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorMovementService.swift; sourceTree = "<group>"; };
 		6C3407CC507B16E3BAA65E92 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		79D809AD10372F9A6A34F7BB /* LoginItemService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemService.swift; sourceTree = "<group>"; };
-		956025755D3D5E9463833B4F /* CursorMovementSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorMovementSettingsView.swift; sourceTree = "<group>"; };
+		956025755D3D5E9463833B4F /* MouseSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouseSettingsView.swift; sourceTree = "<group>"; };
 		9BC3F39923F9A2075D48EA6D /* PermissionsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsSettingsView.swift; sourceTree = "<group>"; };
 		A992970CA8D263E971BB5510 /* TrayMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrayMenuView.swift; sourceTree = "<group>"; };
 		B99F42CD5EE2633776B6BB25 /* MacToolApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacToolApp.swift; sourceTree = "<group>"; };
@@ -53,6 +58,11 @@
 		CFEC92019BC9FE004861706C /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
 		D874AFA0D8377D097E3441F8 /* MacToolTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacToolTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F597BC3D1286E6356898EF31 /* CursorMovementInterval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CursorMovementInterval.swift; sourceTree = "<group>"; };
+		CECAC76FA2CCA291E3FE0C4D /* NotchController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchController.swift; sourceTree = "<group>"; };
+		6E9812C957B00A86C7665873 /* NotchEffects.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = NotchEffects.metal; sourceTree = "<group>"; };
+		699BDEB41A2DB7EF6E2E7E5A /* NotchGraphic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchGraphic.swift; sourceTree = "<group>"; };
+		98AC45F1AE54CC24EA203C50 /* NotchSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchSettingsView.swift; sourceTree = "<group>"; };
+		C012892FC55F49679289EDF1 /* MouseSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouseSoundService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -69,6 +79,7 @@
 			children = (
 				6DA983D228C9DE670F8DFD9E /* App */,
 				4BAF6BEB28B0146CB800766C /* Menu */,
+				EA0A8977D67B2A6446965159 /* Notch */,
 				3E0879654BB6E917F5FC0D32 /* Resources */,
 				8A151B99F6C55AC25A135170 /* Services */,
 			);
@@ -87,7 +98,7 @@
 		4BAF6BEB28B0146CB800766C /* Menu */ = {
 			isa = PBXGroup;
 			children = (
-				956025755D3D5E9463833B4F /* CursorMovementSettingsView.swift */,
+				956025755D3D5E9463833B4F /* MouseSettingsView.swift */,
 				9BC3F39923F9A2075D48EA6D /* PermissionsSettingsView.swift */,
 				1F9504C96F80889D1CDD8117 /* SettingsRootView.swift */,
 				A992970CA8D263E971BB5510 /* TrayMenuView.swift */,
@@ -135,6 +146,7 @@
 			children = (
 				EB5E0C54DA8A14154192C99B /* CursorMovement */,
 				E3CE2DB6F19EE05F11CB158F /* LoginItem */,
+				C012892FC55F49679289EDF0 /* MouseSounds */,
 				E89D2753A6EB83FBD80601E4 /* Permissions */,
 				6257D9184697EA92A559DBB4 /* Persistence */,
 			);
@@ -174,6 +186,25 @@
 				4C6FE7EC6A6AB816404718DA /* MouseNudgePerforming.swift */,
 			);
 			path = CursorMovement;
+			sourceTree = "<group>";
+		};
+		EA0A8977D67B2A6446965159 /* Notch */ = {
+			isa = PBXGroup;
+			children = (
+				CECAC76FA2CCA291E3FE0C4D /* NotchController.swift */,
+				6E9812C957B00A86C7665873 /* NotchEffects.metal */,
+				699BDEB41A2DB7EF6E2E7E5A /* NotchGraphic.swift */,
+				98AC45F1AE54CC24EA203C50 /* NotchSettingsView.swift */,
+			);
+			path = Notch;
+			sourceTree = "<group>";
+		};
+		C012892FC55F49679289EDF0 /* MouseSounds */ = {
+			isa = PBXGroup;
+			children = (
+				C012892FC55F49679289EDF1 /* MouseSoundService.swift */,
+			);
+			path = MouseSounds;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -269,10 +300,15 @@
 				D00A9FE9F63A901A5F12547C /* AppEnvironment.swift in Sources */,
 				BC1CB7052EC84A12D19F20F9 /* CursorMovementInterval.swift in Sources */,
 				911984AFBB34F8D97D9A8E00 /* CursorMovementService.swift in Sources */,
-				9C50F793A1E67485397E23AF /* CursorMovementSettingsView.swift in Sources */,
+				9C50F793A1E67485397E23AF /* MouseSettingsView.swift in Sources */,
 				F4390FC5E7BE33AC9C01E701 /* LoginItemService.swift in Sources */,
 				3D56A23D3C23F3486DB2C414 /* MacToolApp.swift in Sources */,
 				F150958CE1CB703F34B14E1A /* MouseNudgePerforming.swift in Sources */,
+				C012892FC55F49679289EDF2 /* MouseSoundService.swift in Sources */,
+				5672879B9F27F5C8DAAA9F8F /* NotchController.swift in Sources */,
+				34AE88297D0107061FE500DC /* NotchEffects.metal in Sources */,
+				40B8233D6B7CD75D8ED23A86 /* NotchGraphic.swift in Sources */,
+				11011AE802B4009FC21EEC2F /* NotchSettingsView.swift in Sources */,
 				426F07C343E207F3AC7FD052 /* PermissionsService.swift in Sources */,
 				C179BD1000DB000B8B3AA56C /* PermissionsSettingsView.swift in Sources */,
 				06CE428D846AF9CA4E97B565 /* SettingsRootView.swift in Sources */,
