@@ -27,6 +27,8 @@
 		40B8233D6B7CD75D8ED23A86 /* NotchGraphic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 699BDEB41A2DB7EF6E2E7E5A /* NotchGraphic.swift */; };
 		11011AE802B4009FC21EEC2F /* NotchSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98AC45F1AE54CC24EA203C50 /* NotchSettingsView.swift */; };
 		C012892FC55F49679289EDF2 /* MouseSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C012892FC55F49679289EDF1 /* MouseSoundService.swift */; };
+		5FD63E84742B13933F1B9E4A /* KeyboardSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4512A1D6992CEE42A3FFDCE4 /* KeyboardSettingsView.swift */; };
+		21A1E10ADEE7165670BBFE63 /* KeyboardSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A87C1C9EC450724E29DEC906 /* KeyboardSoundService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -63,6 +65,8 @@
 		699BDEB41A2DB7EF6E2E7E5A /* NotchGraphic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchGraphic.swift; sourceTree = "<group>"; };
 		98AC45F1AE54CC24EA203C50 /* NotchSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchSettingsView.swift; sourceTree = "<group>"; };
 		C012892FC55F49679289EDF1 /* MouseSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MouseSoundService.swift; sourceTree = "<group>"; };
+		4512A1D6992CEE42A3FFDCE4 /* KeyboardSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardSettingsView.swift; sourceTree = "<group>"; };
+		A87C1C9EC450724E29DEC906 /* KeyboardSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardSoundService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -99,6 +103,7 @@
 			isa = PBXGroup;
 			children = (
 				956025755D3D5E9463833B4F /* MouseSettingsView.swift */,
+				4512A1D6992CEE42A3FFDCE4 /* KeyboardSettingsView.swift */,
 				9BC3F39923F9A2075D48EA6D /* PermissionsSettingsView.swift */,
 				1F9504C96F80889D1CDD8117 /* SettingsRootView.swift */,
 				A992970CA8D263E971BB5510 /* TrayMenuView.swift */,
@@ -145,6 +150,7 @@
 			isa = PBXGroup;
 			children = (
 				EB5E0C54DA8A14154192C99B /* CursorMovement */,
+				A324984A82E2C39D9699F716 /* KeyboardSounds */,
 				E3CE2DB6F19EE05F11CB158F /* LoginItem */,
 				C012892FC55F49679289EDF0 /* MouseSounds */,
 				E89D2753A6EB83FBD80601E4 /* Permissions */,
@@ -205,6 +211,14 @@
 				C012892FC55F49679289EDF1 /* MouseSoundService.swift */,
 			);
 			path = MouseSounds;
+			sourceTree = "<group>";
+		};
+		A324984A82E2C39D9699F716 /* KeyboardSounds */ = {
+			isa = PBXGroup;
+			children = (
+				A87C1C9EC450724E29DEC906 /* KeyboardSoundService.swift */,
+			);
+			path = KeyboardSounds;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -301,6 +315,8 @@
 				BC1CB7052EC84A12D19F20F9 /* CursorMovementInterval.swift in Sources */,
 				911984AFBB34F8D97D9A8E00 /* CursorMovementService.swift in Sources */,
 				9C50F793A1E67485397E23AF /* MouseSettingsView.swift in Sources */,
+				5FD63E84742B13933F1B9E4A /* KeyboardSettingsView.swift in Sources */,
+				21A1E10ADEE7165670BBFE63 /* KeyboardSoundService.swift in Sources */,
 				F4390FC5E7BE33AC9C01E701 /* LoginItemService.swift in Sources */,
 				3D56A23D3C23F3486DB2C414 /* MacToolApp.swift in Sources */,
 				F150958CE1CB703F34B14E1A /* MouseNudgePerforming.swift in Sources */,

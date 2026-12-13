@@ -43,7 +43,7 @@ targets:
         LSUIElement: true
         NSHumanReadableCopyright: Copyright © 2026 Abhishek Bhalerao. All rights reserved.
         NSAccessibilityUsageDescription: >-
-          Accessibility lets MacTool move the pointer and show Not.ch shortcut animations while you use other apps.
+          Accessibility lets MacTool move the pointer, play keyboard click sounds, and show Not.ch shortcut animations while you use other apps.
     entitlements:
       path: MacTool/Resources/MacTool.entitlements
     scheme:

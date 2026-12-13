@@ -16,7 +16,7 @@ struct PermissionsSettingsView: View {
             } header: {
                 Text("Accessibility")
             } footer: {
-                Text("Allow MacTool in System Settings → Privacy & Security → Accessibility to enable Cursor Movement and system-wide Not.ch shortcut animations.")
+                Text("Allow MacTool in System Settings → Privacy & Security → Accessibility for Cursor Movement, keyboard click sounds in other apps, and system-wide Not.ch shortcut animations.")
             }
 
             Section {

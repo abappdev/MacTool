@@ -27,10 +27,12 @@ final class MacToolAppDelegate: NSObject, NSApplicationDelegate {
         environment.refreshSystemStatus()
         environment.notch.start()
         environment.mouseSounds.start()
+        environment.keyboardSounds.start()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         environment.mouseSounds.stop()
+        environment.keyboardSounds.stop()
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {

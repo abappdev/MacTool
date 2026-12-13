@@ -3,6 +3,7 @@ import SwiftUI
 enum SettingsTab: String, CaseIterable, Identifiable {
     case general
     case mouse
+    case keyboard
     case notch
     case permissions
 
@@ -12,6 +13,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         switch self {
         case .general: return "General"
         case .mouse: return "Mouse"
+        case .keyboard: return "Keyboard"
         case .notch: return "Not.ch"
         case .permissions: return "Permissions"
         }
@@ -21,6 +23,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         switch self {
         case .general: return "gearshape"
         case .mouse: return "computermouse"
+        case .keyboard: return "keyboard"
         case .notch: return "display"
         case .permissions: return "lock.shield"
         }
@@ -45,6 +48,8 @@ struct SettingsRootView: View {
                 generalSettings
             case .mouse:
                 MouseSettingsView(environment: environment)
+            case .keyboard:
+                KeyboardSettingsView(environment: environment, sounds: environment.keyboardSounds)
             case .notch:
                 NotchSettingsView(environment: environment, notch: environment.notch)
             case .permissions:

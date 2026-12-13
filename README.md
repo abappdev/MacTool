@@ -43,6 +43,7 @@ Use **Interval** to turn Cursor Movement off or choose how often it runs. The pa
 
 - **General** controls whether MacTool opens at login.
 - **Mouse** contains optional click sounds and a sound preview, followed by the cursor simulation interval and status.
+- **Keyboard** plays optional Red, Blue, or Brown switch sounds. Preview the selected sound and use Semi-silent for a softer click.
 - **Not.ch** adds a simulated notch to one, all, or selected displays. Choose a style and preview or enable Cut, Copy, and Paste effects. Metal effects require macOS 14 or later.
 - **Permissions** shows Accessibility access and opens the corresponding System Settings panes.
 
@@ -50,8 +51,8 @@ Use **Interval** to turn Cursor Movement off or choose how often it runs. The pa
 
 | Permission | Required? | Why |
 |---|---|---|
-| **Accessibility** | For Cursor Movement and system-wide Not.ch animations | Enables synthetic cursor moves and shortcut detection across apps |
-| **Input Monitoring** | Optional | Not.ch detects only the configured shortcuts for its effects and does not access clipboard contents |
+| **Accessibility** | For Cursor Movement, system-wide Not.ch animations, and keyboard sounds | Enables synthetic cursor moves and key press detection across apps |
+| **Input Monitoring** | Optional | Keyboard sounds respond to key presses without reading typed characters |
 | **Login Items** | Optional | Open at Login via `SMAppService` |
 
 ## Release (Developer ID DMG)
